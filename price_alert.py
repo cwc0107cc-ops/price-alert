@@ -229,13 +229,16 @@ def main():
     st_items = state.setdefault("items", {})
     today = datetime.datetime.now(KST).date().isoformat()
     alerts, errors, checked = [], [], 0
+    enuri_cache = {}  # 같은 검색어는 한 번만 요청
 
     for item in items:
         name = item["name"]
         results, coupang_used = [], False
         for q in item.get("queries") or [name]:
             try:
-                results += enuri_search(q)
+                if q not in enuri_cache:
+                    enuri_cache[q] = enuri_search(q)
+                results += enuri_cache[q]
             except Exception as e:
                 errors.append(f"[{name}] 에누리: {e}")
             try:
