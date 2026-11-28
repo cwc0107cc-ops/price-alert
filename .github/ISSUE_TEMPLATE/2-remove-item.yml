@@ -1,0 +1,11 @@
+name: "➖ 상품 삭제"
+description: 더 이상 추적하지 않을 상품을 뺍니다.
+title: "[상품 삭제]"
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 삭제할 상품 이름
+      description: 저장소 첫 화면 표에 있는 이름을 그대로 적거나, 일부만 적어도 됩니다.
+    validations:
+      required: true

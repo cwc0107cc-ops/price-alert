@@ -1,0 +1,53 @@
+name: 목록 관리
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: price-alert
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    # 공개 저장소라 누구나 이슈를 열 수 있으므로, 저장소 주인이 연 이슈만 처리
+    if: github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 목록 수정
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 manage.py
+
+      - name: 바로 가격 확인 (새 상품은 카톡으로 현재 최저가 알림)
+        env:
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+        run: python3 price_alert.py --prices
+
+      - name: 저장
+        if: always()
+        run: |
+          git config user.name "price-alert-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add items.json hotdeal.json state.json README.md 2>/dev/null || true
+          git diff --cached --quiet || { git commit -q -m "목록 변경: 이슈 #${{ github.event.issue.number }}" && git pull -q --rebase && git push -q; }
+
+      - name: 결과 댓글 달고 닫기
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          msg="$(cat result.txt 2>/dev/null || echo '처리하지 못했습니다. Actions 탭의 로그를 확인해주세요.')"
+          gh issue close "$NUM" -R "$GITHUB_REPOSITORY" -c "$msg"

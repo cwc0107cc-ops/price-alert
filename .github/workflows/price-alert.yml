@@ -2,8 +2,8 @@ name: 최저가 확인
 
 on:
   schedule:
-    - cron: "17 * * * *"   # 매시간 17분 (UTC 기준, 한국 시간도 매시간)
-  workflow_dispatch:        # Actions 탭에서 수동 실행 버튼
+    - cron: "*/10 * * * *"  # 10분마다: 핫딜 확인 (가격은 약 1시간에 한 번만 확인)
+  workflow_dispatch:        # Actions 탭에서 수동 실행 버튼 (가격·핫딜 모두 확인)
     inputs:
       dry_run:
         description: "테스트 모드 (카톡 안 보내고 가격만 확인)"
@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 가격 확인 및 카카오톡 알림
+      - name: 가격·핫딜 확인 및 카카오톡 알림
         env:
           KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
           KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
@@ -37,11 +37,10 @@ jobs:
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
         run: python3 price_alert.py ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.test_message && '--test' || '' }}
 
-      - name: 가격 기록 저장
+      - name: 기록 저장
         if: always()
         run: |
-          [ -f state.json ] || exit 0
           git config user.name "price-alert-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state.json
-          git diff --cached --quiet || { git commit -m "가격 기록 업데이트" && git push; }
+          git add state.json README.md 2>/dev/null || true
+          git diff --cached --quiet || { git commit -q -m "가격 기록 업데이트" && git pull -q --rebase && git push -q; }

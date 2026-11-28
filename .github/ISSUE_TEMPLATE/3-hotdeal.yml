@@ -1,0 +1,21 @@
+name: "🔥 핫딜 키워드 추가/삭제"
+description: 뽐뿌·루리웹 핫딜 게시판에 이 단어가 든 글이 올라오면 카톡으로 알려줍니다.
+title: "[핫딜 키워드]"
+body:
+  - type: input
+    id: keyword
+    attributes:
+      label: 핫딜 키워드
+      description: 예) 톰포드, 에어팟 프로 (띄어 쓴 단어는 모두 들어가야 알림)
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: 추가/삭제
+      options:
+        - 추가
+        - 삭제
+      default: 0
+    validations:
+      required: true

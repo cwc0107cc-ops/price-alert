@@ -29,10 +29,21 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ITEMS_PATH = os.path.join(ROOT, "items.json")
 STATE_PATH = os.path.join(ROOT, "state.json")
+HOTDEAL_PATH = os.path.join(ROOT, "hotdeal.json")
+README_PATH = os.path.join(ROOT, "README.md")
+REPO = os.environ.get("GITHUB_REPOSITORY", "cwc0107cc-ops/price-alert")
+PRICE_INTERVAL_MIN = 50   # 핫딜은 10분마다, 가격 확인은 약 1시간마다
+HOTDEAL_FEEDS = [          # 공식 RSS (아카라이브는 자동 접속을 막아서 제외)
+    ("뽐뿌", "https://www.ppomppu.co.kr/rss.php?id=ppomppu"),
+    ("뽐뿌 해외", "https://www.ppomppu.co.kr/rss.php?id=ppomppu4"),
+    ("루리웹", "https://bbs.ruliweb.com/market/board/1020/rss"),
+]
+MAX_HOTDEAL_ALERTS = 5
 KST = datetime.timezone(datetime.timedelta(hours=9))
 
 
@@ -144,6 +155,98 @@ def coupang_search(query):
     return out
 
 
+# ---------------------------------------------------------------- 핫딜 (RSS)
+
+def fetch_feed(url):
+    req = urllib.request.Request(url, headers=BROWSER_HEADERS)
+    with urllib.request.urlopen(req, timeout=20) as r:
+        raw = r.read()
+    m = re.match(rb'\s*<\?xml[^>]*encoding=["\']([\w-]+)', raw)
+    text = raw.decode(m.group(1).decode() if m else "utf-8", "replace")
+    text = re.sub(r'^\s*<\?xml[^>]*\?>', "", text)
+    out = []
+    for it in ET.fromstring(text).iter("item"):
+        title = (it.findtext("title") or "").strip()
+        link = re.sub(r"^http://", "https://", (it.findtext("link") or "").strip())
+        if title and link:
+            out.append({"title": html.unescape(title), "link": link,
+                        "id": (it.findtext("guid") or link).strip()})
+    return out
+
+
+def check_hotdeals(cfg, state, alerts, errors):
+    kws = [k for k in cfg.get("keywords", []) if normalize(k)]
+    if not kws:
+        return
+    excl = [x for x in cfg.get("exclude", []) if normalize(x)]
+    hs = state.setdefault("hotdeal", {})
+    first = "seen" not in hs   # 처음 실행 때는 기존 글을 '본 것'으로만 표시 (알림 폭탄 방지)
+    seen = list(hs.get("seen", []))
+    seen_set = set(seen)
+    found = []
+    for src, url in HOTDEAL_FEEDS:
+        try:
+            posts = fetch_feed(url)
+        except Exception as e:
+            errors.append(f"[핫딜] {src}: {e}")
+            continue
+        new = 0
+        for p in posts:
+            key = f"{src}|{p['id']}"
+            if key in seen_set:
+                continue
+            seen_set.add(key)
+            seen.append(key)
+            new += 1
+            if first:
+                continue
+            nt = normalize(p["title"])
+            if any(normalize(x) in nt for x in excl):
+                continue
+            hit = next((k for k in kws if all(normalize(w) in nt for w in k.split())), None)
+            if hit:
+                found.append((src, p, hit))
+        print(f"[핫딜] {src}: 글 {len(posts)}개, 새 글 {new}개")
+    hs["seen"] = seen[-1500:]
+    for src, p, hit in found[:MAX_HOTDEAL_ALERTS]:
+        print(f"   키워드 [{hit}] {p['title'][:60]}")
+        alerts.append((f"🔥 핫딜 [{hit}]\n{p['title']}\n\n출처: {src}", p["link"]))
+    if len(found) > MAX_HOTDEAL_ALERTS:
+        print(f"   (외 {len(found) - MAX_HOTDEAL_ALERTS}건은 생략)")
+
+
+# ---------------------------------------------------------------- 현황 페이지
+
+def write_readme(items, state, cfg):
+    base = f"https://github.com/{REPO}"
+    new = f"{base}/issues/new?template="
+    st = state.get("items", {})
+    lines = [
+        "# 🔔 최저가 · 핫딜 알림", "",
+        f"[➕ 상품 추가/목표가 변경]({new}1-add-item.yml) · "
+        f"[➖ 상품 삭제]({new}2-remove-item.yml) · "
+        f"[🔥 핫딜 키워드 추가/삭제]({new}3-hotdeal.yml)", "",
+        f"마지막 가격 확인: {state.get('last_price_check', '-')} (약 1시간마다) · 핫딜은 10분마다 확인", "",
+        "## 추적 중인 상품 (에누리 가격비교)", "",
+        "| 상품 | 현재 최저가 | 역대 최저가 | 목표가 |", "|---|---:|---:|---:|",
+    ]
+    for it in items:
+        s = st.get(it["name"], {})
+        cur = s.get("current")
+        cur_txt = f"[{won(cur['price'])}]({cur['link']})" if cur else "확인 전"
+        low = f"{won(s['lowest_ever'])} ({s.get('lowest_ever_at', '')})" if s.get("lowest_ever") else "-"
+        tgt = won(it["target_price"]) if it.get("target_price") else "-"
+        lines.append(f"| {it['name']} | {cur_txt} | {low} | {tgt} |")
+    lines += ["", "## 핫딜 키워드 (뽐뿌 · 뽐뿌 해외 · 루리웹)", ""]
+    kws = cfg.get("keywords", [])
+    lines += [f"- {k}" for k in kws] if kws else ["- (없음)"]
+    if cfg.get("exclude"):
+        lines += ["", "제외 단어: " + ", ".join(cfg["exclude"])]
+    lines += ["", "자세한 사용법은 [설치방법.md](설치방법.md)를 보세요.", ""]
+    with open(README_PATH, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+
 # ---------------------------------------------------------------- 카카오톡
 
 def kakao_access_token(state):
@@ -216,19 +319,83 @@ def evaluate(item, best, s, today):
     return reasons
 
 
+def load_json(path, default):
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    return default
+
+
+def price_due(state, now):
+    last = state.get("last_price_check")
+    if not last:
+        return True
+    try:
+        prev = datetime.datetime.fromisoformat(last)
+    except ValueError:
+        return True
+    return (now - prev).total_seconds() >= PRICE_INTERVAL_MIN * 60
+
+
 def main():
     dry = "--dry-run" in sys.argv
     test = "--test" in sys.argv  # 가격 변동이 없어도 현재 최저가로 카톡을 한 번 보냄
-    with open(ITEMS_PATH, encoding="utf-8") as f:
-        items = json.load(f)
-    state = {}
-    if os.path.exists(STATE_PATH):
-        with open(STATE_PATH, encoding="utf-8") as f:
-            state = json.load(f)
-    before = copy.deepcopy(state.get("items", {}))
+    items = load_json(ITEMS_PATH, [])
+    cfg = load_json(HOTDEAL_PATH, {})
+    state = load_json(STATE_PATH, {})
+    before = copy.deepcopy({k: state.get(k) for k in ("items", "hotdeal")})
+    now = datetime.datetime.now(KST)
+    # 예약 실행(10분마다)일 때는 약 1시간에 한 번만 가격 확인, 수동 실행이면 항상 확인
+    scheduled = os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+    do_prices = test or "--prices" in sys.argv or not scheduled or price_due(state, now)
+    alerts, errors, price_errors = [], [], []
+
+    check_hotdeals(cfg, state, alerts, errors)
+    checked = check_prices(items, state, now, test, alerts, price_errors) if do_prices else None
+    errors += price_errors
+
+    for e in errors:
+        print("오류:", e)
+
+    if dry:
+        for text, url in alerts:
+            print("\n--- [dry-run] 보낼 메시지 ---\n" + text + "\n" + url)
+        return 1 if checked == 0 and price_errors else 0
+
+    send_failed = None
+    if alerts:
+        try:
+            token = kakao_access_token(state)
+            for text, url in alerts:
+                kakao_send(token, text, url)
+            print(f"카카오톡 {len(alerts)}건 전송 완료")
+        except Exception as e:
+            send_failed = e
+            # 알림이 안 갔으면 기록도 되돌려서 다음 실행 때 다시 시도
+            for k, v in before.items():
+                if v is None:
+                    state.pop(k, None)
+                else:
+                    state[k] = v
+
+    with open(STATE_PATH, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2, sort_keys=True)
+        f.write("\n")
+    write_readme(items, state, cfg)
+
+    if send_failed:
+        print("오류:", send_failed)
+        return 1
+    # 가격 소스가 모두 실패했으면 실패로 표시 → GitHub가 실패 메일을 보내줌
+    return 1 if checked == 0 and price_errors else 0
+
+
+def check_prices(items, state, now, test, alerts, errors):
     st_items = state.setdefault("items", {})
-    today = datetime.datetime.now(KST).date().isoformat()
-    alerts, errors, checked = [], [], 0
+    for name in [n for n in st_items if n not in {i["name"] for i in items}]:
+        del st_items[name]  # 목록에서 삭제된 상품 기록 정리
+    today = now.date().isoformat()
+    checked = 0
     enuri_cache = {}  # 같은 검색어는 한 번만 요청
 
     for item in items:
@@ -276,34 +443,9 @@ def main():
                     + f"\n역대 최저가: {won(s['lowest_ever'])} ({s['lowest_ever_at']})")
             alerts.append((text, best["link"]))
 
-    for e in errors:
-        print("오류:", e)
-
-    if dry:
-        for text, url in alerts:
-            print("\n--- [dry-run] 보낼 메시지 ---\n" + text + "\n" + url)
-        return 1 if errors and checked == 0 else 0
-
-    send_failed = None
-    if alerts:
-        try:
-            token = kakao_access_token(state)
-            for text, url in alerts:
-                kakao_send(token, text, url)
-            print(f"카카오톡 {len(alerts)}건 전송 완료")
-        except Exception as e:
-            send_failed = e
-            state["items"] = before  # 알림이 안 갔으면 가격 기록도 되돌려서 다음 실행 때 다시 시도
-
-    with open(STATE_PATH, "w", encoding="utf-8") as f:
-        json.dump(state, f, ensure_ascii=False, indent=2, sort_keys=True)
-        f.write("\n")
-
-    if send_failed:
-        print("오류:", send_failed)
-        return 1
-    # 모든 소스가 실패했으면 실패로 표시 → GitHub가 실패 메일을 보내줌
-    return 1 if errors and checked == 0 else 0
+    if items:
+        state["last_price_check"] = now.isoformat(timespec="minutes")
+    return checked
 
 
 if __name__ == "__main__":

@@ -1,0 +1,33 @@
+name: "➕ 상품 추가 / 목표가 변경"
+description: 최저가를 추적할 상품을 추가합니다. 이미 있는 상품 이름을 쓰면 목표가만 바뀝니다.
+title: "[상품 추가]"
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 상품 이름
+      description: 모델명이 들어가면 정확해집니다. 예) 톰포드 TF1167K 08A, 에어팟 프로 2
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: 목표가 (선택)
+      description: 이 가격 이하가 되면 알림. 숫자만. 비우면 역대 최저가 알림만 옵니다.
+      placeholder: "500000"
+  - type: input
+    id: must
+    attributes:
+      label: 꼭 들어가야 하는 단어 (선택)
+      description: 다른 모델·색상이 섞일 때 씁니다. 쉼표로 구분. 비우면 상품 이름의 모델명을 씁니다.
+      placeholder: "1167, 08A"
+  - type: input
+    id: exclude
+    attributes:
+      label: 제외할 단어 (선택)
+      description: 쉼표로 구분. 중고·리퍼 등은 기본으로 제외됩니다.
+  - type: input
+    id: queries
+    attributes:
+      label: 추가 검색어 (선택)
+      description: 에누리에서 같이 검색할 다른 이름. 쉼표로 구분.
