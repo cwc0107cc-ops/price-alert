@@ -9,6 +9,10 @@ on:
         description: "테스트 모드 (카톡 안 보내고 가격만 확인)"
         type: boolean
         default: false
+      test_message:
+        description: "테스트 알림 (가격 변동 없어도 카톡 1건 보내기)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write           # state.json(가격 기록) 저장용
@@ -31,7 +35,7 @@ jobs:
           KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
-        run: python3 price_alert.py ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python3 price_alert.py ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.test_message && '--test' || '' }}
 
       - name: 가격 기록 저장
         if: always()

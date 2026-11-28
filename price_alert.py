@@ -12,8 +12,9 @@
   KAKAO_CLIENT_SECRET                           (카카오 앱에서 Client Secret을 켰을 때만)
   COUPANG_ACCESS_KEY, COUPANG_SECRET_KEY        (선택: 쿠팡 파트너스 API 승인 후)
 
-사용법: python3 price_alert.py [--dry-run]
+사용법: python3 price_alert.py [--dry-run] [--test]
   --dry-run : 카카오톡을 보내지 않고, state.json도 저장하지 않음
+  --test    : 가격 변동이 없어도 현재 최저가로 카톡을 한 번 보냄 (연결·링크 확인용)
 """
 import copy
 import datetime
@@ -217,6 +218,7 @@ def evaluate(item, best, s, today):
 
 def main():
     dry = "--dry-run" in sys.argv
+    test = "--test" in sys.argv  # 가격 변동이 없어도 현재 최저가로 카톡을 한 번 보냄
     with open(ITEMS_PATH, encoding="utf-8") as f:
         items = json.load(f)
     state = {}
@@ -263,6 +265,8 @@ def main():
         best = matched[0]
         s = st_items.setdefault(name, {})
         reasons = evaluate(item, best, s, today)
+        if test and not reasons:
+            reasons = ["테스트 알림 (가격 변동 없음)"]
         if reasons:
             text = (f"🔔 {name}\n" + "\n".join("· " + x for x in reasons)
                     + f"\n\n현재 최저가: {won(best['price'])}\n판매처: {best['source']} / {best['mall']}"
