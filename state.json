@@ -1,6 +1,23 @@
 {
-  "items": {},
+  "items": {
+    "톰포드 선글라스 TF1167K 08A": {
+      "checked_at": "2026-11-28T17:51+09:00",
+      "current": {
+        "link": "https://price.enuri.com/catalog/131534810",
+        "mall": "가격비교 1곳",
+        "price": 556750,
+        "source": "에누리",
+        "title": "톰포드 TF-1167-K-5608A"
+      },
+      "daily_low": {
+        "2026-11-28": 556750
+      },
+      "lowest_ever": 556750,
+      "lowest_ever_at": "2026-11-28",
+      "lowest_ever_link": "https://price.enuri.com/catalog/131534810"
+    }
+  },
   "kakao": {
-    "seed_hash": "b14eed9b95c18982"
+    "seed_hash": "2c9307793a326d11"
   }
 }
