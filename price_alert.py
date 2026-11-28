@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""네이버 쇼핑 / 쿠팡 최저가를 확인하고, 조건이 맞으면 카카오톡 '나에게 보내기'로 알림을 보냅니다.
+"""에누리 가격비교(네이버·쿠팡·11번가·백화점 등 여러 쇼핑몰 통합) 최저가를 확인하고,
+조건이 맞으면 카카오톡 '나에게 보내기'로 알림을 보냅니다.
+(네이버 쇼핑 검색 API는 2026년 7월 종료되어 사용하지 않음)
 
 알림 조건 (상품마다):
   1) 지금까지 기록된 가격보다 더 싼 가격이 나옴 (역대 최저가 갱신)
   2) target_price 이하로 떨어짐 (같은 가격으로 반복 알림하지 않음)
 
 환경 변수 (GitHub Secrets):
-  NAVER_CLIENT_ID, NAVER_CLIENT_SECRET          (필수)
   KAKAO_REST_API_KEY, KAKAO_REFRESH_TOKEN       (필수)
   KAKAO_CLIENT_SECRET                           (카카오 앱에서 Client Secret을 켰을 때만)
   COUPANG_ACCESS_KEY, COUPANG_SECRET_KEY        (선택: 쿠팡 파트너스 API 승인 후)
@@ -69,26 +70,46 @@ def matches(title, item):
 
 # ---------------------------------------------------------------- 가격 소스
 
-def naver_search(query):
-    cid, secret = os.environ.get("NAVER_CLIENT_ID"), os.environ.get("NAVER_CLIENT_SECRET")
-    if not cid or not secret:
-        raise RuntimeError("NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 가 설정되지 않았습니다.")
+BROWSER_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/130.0 Safari/537.36",
+    "Accept-Language": "ko-KR,ko;q=0.9",
+    "Accept": "text/html,application/xhtml+xml",
+}
+
+
+def enuri_search(query):
+    """에누리 가격비교 검색 결과 페이지의 구조화 데이터(JSON-LD)에서 상품/최저가를 읽음."""
+    url = "https://www.enuri.com/search.jsp?" + urllib.parse.urlencode({"keyword": query})
+    req = urllib.request.Request(url, headers=BROWSER_HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            page = r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"에누리 HTTP {e.code}") from None
+    m = re.search(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', page, re.S)
+    if not m:
+        raise RuntimeError("에누리 페이지에서 상품 데이터를 찾지 못했습니다 (사이트 구조 변경 또는 차단).")
+    data = json.loads(m.group(1))
     out = []
-    for sort in ("sim", "asc"):  # 정확도순 + 낮은가격순 둘 다 확인
-        qs = urllib.parse.urlencode({"query": query, "display": 100, "sort": sort})
-        r = http_json("GET", "https://openapi.naver.com/v1/search/shop.json?" + qs,
-                      headers={"X-Naver-Client-Id": cid, "X-Naver-Client-Secret": secret})
-        for it in r.get("items", []):
-            price = str(it.get("lprice", "")).strip()
-            if not price.isdigit() or int(price) <= 0:
-                continue
-            out.append({
-                "source": "네이버",
-                "title": clean_title(it.get("title", "")),
-                "price": int(price),
-                "mall": it.get("mallName") or "네이버",
-                "link": it.get("link", ""),
-            })
+    for el in data.get("itemListElement", []):
+        it = el.get("item") or {}
+        offers = it.get("offers") or {}
+        price = offers.get("lowPrice", offers.get("price"))
+        try:
+            price = int(price)
+        except (TypeError, ValueError):
+            continue
+        if price <= 0:
+            continue
+        is_catalog = "/catalog/" in it.get("url", "")
+        out.append({
+            "source": "에누리",
+            "title": html.unescape(it.get("name", "")),
+            "price": price,
+            "mall": f"가격비교 {offers.get('offerCount', '')}곳" if is_catalog else "개별 판매처",
+            "link": it.get("url", ""),
+        })
     return out
 
 
@@ -212,9 +233,9 @@ def main():
         results, coupang_used = [], False
         for q in item.get("queries") or [name]:
             try:
-                results += naver_search(q)
+                results += enuri_search(q)
             except Exception as e:
-                errors.append(f"[{name}] 네이버: {e}")
+                errors.append(f"[{name}] 에누리: {e}")
             try:
                 c = coupang_search(q)
                 if c is not None:
@@ -231,7 +252,7 @@ def main():
             seen.add(key)
             matched.append(r)
         print(f"[{name}] 검색 결과 {len(results)}개, 일치 {len(matched)}개"
-              + ("" if coupang_used else " (쿠팡 API 키 없음 → 네이버만)"))
+              + ("" if coupang_used else " (쿠팡 API 키 없음 → 에누리만)"))
         if not matched:
             continue
 

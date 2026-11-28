@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 * * * *"   # 매시간 17분 (UTC 기준, 한국 시간도 매시간)
   workflow_dispatch:        # Actions 탭에서 수동 실행 버튼
+    inputs:
+      dry_run:
+        description: "테스트 모드 (카톡 안 보내고 가격만 확인)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write           # state.json(가격 기록) 저장용
@@ -21,14 +26,12 @@ jobs:
 
       - name: 가격 확인 및 카카오톡 알림
         env:
-          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
-          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
           KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
           KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
           KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
-        run: python3 price_alert.py
+        run: python3 price_alert.py ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: 가격 기록 저장
         if: always()
