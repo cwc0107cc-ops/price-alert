@@ -1,7 +1,7 @@
 {
   "items": {
     "톰포드 선글라스 TF1167K 08A": {
-      "checked_at": "2026-11-28T18:00+09:00",
+      "checked_at": "2026-11-28T18:03+09:00",
       "current": {
         "link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_29911516887&pl_no=29911516887",
         "mall": "개별 판매처",
@@ -15,6 +15,38 @@
       "lowest_ever": 520840,
       "lowest_ever_at": "2026-11-28",
       "lowest_ever_link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_29911516887&pl_no=29911516887"
+    },
+    "톰포드 선글라스 TF1167K 28A (골드)": {
+      "checked_at": "2026-11-28T18:03+09:00",
+      "current": {
+        "link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_28127612194&pl_no=28127612194",
+        "mall": "개별 판매처",
+        "price": 352208,
+        "source": "에누리",
+        "title": "[오늘출발] 톰포드 선글라스 TF1167K 28A 골드 메탈테 사각 아시안핏 명품 남성 여성 패션"
+      },
+      "daily_low": {
+        "2026-11-28": 352208
+      },
+      "lowest_ever": 352208,
+      "lowest_ever_at": "2026-11-28",
+      "lowest_ever_link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_28127612194&pl_no=28127612194"
+    },
+    "톰포드 선글라스 TF1167K 28K (금테 카키렌즈)": {
+      "checked_at": "2026-11-28T18:03+09:00",
+      "current": {
+        "link": "https://price.enuri.com/catalog/131385433",
+        "mall": "가격비교 37곳",
+        "price": 286200,
+        "source": "에누리",
+        "title": "톰포드 TF1167K 28K 수입 스퀘어 하금테 콤비 오버사이즈 25"
+      },
+      "daily_low": {
+        "2026-11-28": 286200
+      },
+      "lowest_ever": 286200,
+      "lowest_ever_at": "2026-11-28",
+      "lowest_ever_link": "https://price.enuri.com/catalog/131385433"
     }
   },
   "kakao": {
