@@ -45,7 +45,7 @@ $listener.Start()
 $authUrl = "https://kauth.kakao.com/oauth/authorize?response_type=code&scope=talk_message" +
     "&client_id=$([uri]::EscapeDataString($rest))&redirect_uri=$([uri]::EscapeDataString($redirect))"
 Write-Host ''
-Write-Host '3) 브라우저가 열리면 카카오 로그인 후 [동의하고 계속하기]를 눌러주세요...' -ForegroundColor Yellow
+Write-Host '3) 브라우저가 열리면 카카오 로그인 후, [카카오톡 메시지 전송] 항목을 꼭 체크하고 [동의하고 계속하기]를 눌러주세요...' -ForegroundColor Yellow
 Start-Process $authUrl
 $ctx = $listener.GetContext()
 $code = $ctx.Request.QueryString['code']
@@ -61,6 +61,13 @@ if (-not $code) { throw "카카오 인증 실패: $err" }
 $form = @{ grant_type = 'authorization_code'; client_id = $rest; redirect_uri = $redirect; code = $code }
 if ($secret) { $form.client_secret = $secret }
 $tok = Invoke-KakaoPost 'https://kauth.kakao.com/oauth/token' $form
+if ("$($tok.scope)" -notmatch 'talk_message') {
+    Write-Host ''
+    Write-Host '카카오 동의 화면에서 [카카오톡 메시지 전송] 항목이 체크되지 않았습니다.' -ForegroundColor Red
+    Write-Host '이 창을 닫고 다시 실행한 뒤, 동의 화면에서 그 항목을 꼭 체크해주세요.' -ForegroundColor Red
+    Read-Host '엔터를 누르면 종료합니다'
+    exit 1
+}
 Save-Secret 'KAKAO_REFRESH_TOKEN' $tok.refresh_token
 
 $tmpl = '{"object_type":"text","text":"가격 알림 연결 완료! 최저가가 나오면 여기로 알려드릴게요.","link":{"web_url":"https://search.shopping.naver.com","mobile_web_url":"https://search.shopping.naver.com"}}'
@@ -68,3 +75,4 @@ Invoke-KakaoPost 'https://kapi.kakao.com/v2/api/talk/memo/default/send' @{ templ
 
 Write-Host ''
 Write-Host '모든 설정 완료! 카톡 "나와의 채팅"에 테스트 메시지가 왔는지 확인하세요.' -ForegroundColor Green
+Read-Host '엔터를 누르면 창이 닫힙니다'
