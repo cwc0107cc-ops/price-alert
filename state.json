@@ -497,12 +497,17 @@
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109496",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=752975",
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109497",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109498"
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109498",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=752979",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=752978",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=752977",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=752976",
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109499"
     ]
   },
   "items": {
     "톰포드 선글라스 TF1167K 08A": {
-      "checked_at": "2026-12-01T07:36+09:00",
+      "checked_at": "2026-12-01T08:35+09:00",
       "current": {
         "link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_29911516887&pl_no=29911516887",
         "mall": "개별 판매처",
@@ -521,7 +526,7 @@
       "lowest_ever_link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_29911516887&pl_no=29911516887"
     },
     "톰포드 선글라스 TF1167K 28A (골드)": {
-      "checked_at": "2026-12-01T07:36+09:00",
+      "checked_at": "2026-12-01T08:36+09:00",
       "current": {
         "link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_28578838033&pl_no=28578838033",
         "mall": "개별 판매처",
@@ -540,11 +545,11 @@
       "lowest_ever_link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_28127612194&pl_no=28127612194"
     },
     "톰포드 선글라스 TF1167K 28K (금테 카키렌즈)": {
-      "checked_at": "2026-12-01T07:36+09:00",
+      "checked_at": "2026-12-01T08:36+09:00",
       "current": {
         "link": "https://price.enuri.com/catalog/131385433",
         "mall": "가격비교 37곳",
-        "price": 286200,
+        "price": 303128,
         "source": "에누리",
         "title": "톰포드 TF1167K 28K 수입 스퀘어 하금테 콤비 오버사이즈 25"
       },
@@ -562,5 +567,5 @@
   "kakao": {
     "seed_hash": "2c9307793a326d11"
   },
-  "last_price_check": "2026-12-01T07:36+09:00"
+  "last_price_check": "2026-12-01T08:35+09:00"
 }
