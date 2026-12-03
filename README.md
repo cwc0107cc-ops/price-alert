@@ -2,7 +2,7 @@
 
 [➕ 상품 추가/목표가 변경](https://github.com/cwc0107cc-ops/price-alert/issues/new?template=1-add-item.yml) · [➖ 상품 삭제](https://github.com/cwc0107cc-ops/price-alert/issues/new?template=2-remove-item.yml) · [🔥 핫딜 키워드 추가/삭제](https://github.com/cwc0107cc-ops/price-alert/issues/new?template=3-hotdeal.yml)
 
-마지막 가격 확인: 2026-12-04T00:00+09:00 (약 1시간마다) · 핫딜은 10분마다 확인
+마지막 가격 확인: 2026-12-04T02:00+09:00 (약 1시간마다) · 핫딜은 10분마다 확인
 
 ## 추적 중인 상품 (에누리 가격비교)
 
