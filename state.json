@@ -835,12 +835,34 @@
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753652",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753651",
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109572",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109571"
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109571",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753726",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753725",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753724",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753723",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753722",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753721",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753720",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753719",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753718",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753717",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753716",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753715",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753714",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753713",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753712",
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109580",
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109579",
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109578",
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109577",
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109575",
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109574",
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109573"
     ]
   },
   "items": {
     "톰포드 선글라스 TF1167K 08A": {
-      "checked_at": "2026-12-03T09:21+09:00",
+      "checked_at": "2026-12-03T12:00+09:00",
       "current": {
         "link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_29911516887&pl_no=29911516887",
         "mall": "개별 판매처",
@@ -861,7 +883,7 @@
       "lowest_ever_link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_29911516887&pl_no=29911516887"
     },
     "톰포드 선글라스 TF1167K 28A (골드)": {
-      "checked_at": "2026-12-03T09:21+09:00",
+      "checked_at": "2026-12-03T12:00+09:00",
       "current": {
         "link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_28578838033&pl_no=28578838033",
         "mall": "개별 판매처",
@@ -882,7 +904,7 @@
       "lowest_ever_link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_28578838033&pl_no=28578838033"
     },
     "톰포드 선글라스 TF1167K 28K (금테 카키렌즈)": {
-      "checked_at": "2026-12-03T09:21+09:00",
+      "checked_at": "2026-12-03T12:00+09:00",
       "current": {
         "link": "https://price.enuri.com/catalog/131385433",
         "mall": "가격비교 35곳",
@@ -906,5 +928,5 @@
   "kakao": {
     "seed_hash": "2c9307793a326d11"
   },
-  "last_price_check": "2026-12-03T09:21+09:00"
+  "last_price_check": "2026-12-03T12:00+09:00"
 }
