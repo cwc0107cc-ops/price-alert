@@ -2,7 +2,7 @@
 
 [➕ 상품 추가/목표가 변경](https://github.com/cwc0107cc-ops/price-alert/issues/new?template=1-add-item.yml) · [➖ 상품 삭제](https://github.com/cwc0107cc-ops/price-alert/issues/new?template=2-remove-item.yml) · [🔥 핫딜 키워드 추가/삭제](https://github.com/cwc0107cc-ops/price-alert/issues/new?template=3-hotdeal.yml)
 
-마지막 가격 확인: 2026-12-03T12:00+09:00 (약 1시간마다) · 핫딜은 10분마다 확인
+마지막 가격 확인: 2026-12-03T14:10+09:00 (약 1시간마다) · 핫딜은 10분마다 확인
 
 ## 추적 중인 상품 (에누리 가격비교)
 
@@ -10,7 +10,7 @@
 |---|---:|---:|---:|
 | 톰포드 선글라스 TF1167K 08A | [520,840원](https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_29911516887&pl_no=29911516887) | 520,840원 (2026-11-28) | - |
 | 톰포드 선글라스 TF1167K 28A (골드) | [345,530원](https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_28578838033&pl_no=28578838033) | 345,530원 (2026-12-01) | - |
-| 톰포드 선글라스 TF1167K 28K (금테 카키렌즈) | [312,510원](https://price.enuri.com/catalog/131385433) | 286,200원 (2026-11-28) | - |
+| 톰포드 선글라스 TF1167K 28K (금테 카키렌즈) | [317,450원](https://price.enuri.com/catalog/131385433) | 286,200원 (2026-11-28) | - |
 
 ## 핫딜 키워드 (뽐뿌 · 뽐뿌 해외 · 루리웹)
 
