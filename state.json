@@ -1,7 +1,6 @@
 {
   "hotdeal": {
     "seen": [
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=752666",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=752665",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=752664",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=752663",
@@ -1500,12 +1499,13 @@
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754761",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754760",
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109698",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109697"
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109697",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754762"
     ]
   },
   "items": {
     "톰포드 선글라스 TF1167K 08A": {
-      "checked_at": "2026-12-08T02:53+09:00",
+      "checked_at": "2026-12-08T03:53+09:00",
       "current": {
         "link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_29911516887&pl_no=29911516887",
         "mall": "개별 판매처",
@@ -1531,13 +1531,13 @@
       "lowest_ever_link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_29911516887&pl_no=29911516887"
     },
     "톰포드 선글라스 TF1167K 28A (골드)": {
-      "checked_at": "2026-12-08T02:53+09:00",
+      "checked_at": "2026-12-08T03:53+09:00",
       "current": {
         "link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_28578838033&pl_no=28578838033",
         "mall": "개별 판매처",
         "price": 345530,
         "source": "에누리",
-        "title": "톰포드 선글라스 TF1167K 28A 골드 메탈테 사각 아시안핏 명품 패션"
+        "title": "[오늘출발] 톰포드 선글라스 TF1167K 28A 골드 메탈테 사각 아시안핏 명품 패션"
       },
       "daily_low": {
         "2026-11-28": 352208,
@@ -1557,7 +1557,7 @@
       "lowest_ever_link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_28578838033&pl_no=28578838033"
     },
     "톰포드 선글라스 TF1167K 28K (금테 카키렌즈)": {
-      "checked_at": "2026-12-08T02:54+09:00",
+      "checked_at": "2026-12-08T03:54+09:00",
       "current": {
         "link": "https://price.enuri.com/catalog/131385433",
         "mall": "가격비교 37곳",
@@ -1586,5 +1586,5 @@
   "kakao": {
     "seed_hash": "2c9307793a326d11"
   },
-  "last_price_check": "2026-12-08T02:53+09:00"
+  "last_price_check": "2026-12-08T03:53+09:00"
 }
