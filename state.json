@@ -1,7 +1,6 @@
 {
   "hotdeal": {
     "seen": [
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753911",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753910",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753909",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=753908",
@@ -1500,12 +1499,13 @@
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755942",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755941",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755940",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109822"
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109822",
+      "뽐뿌 해외|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu4&no=127005"
     ]
   },
   "items": {
     "톰포드 선글라스 TF1167K 08A": {
-      "checked_at": "2026-12-12T03:59+09:00",
+      "checked_at": "2026-12-12T05:22+09:00",
       "current": {
         "link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_29911516887&pl_no=29911516887",
         "mall": "개별 판매처",
@@ -1535,7 +1535,7 @@
       "lowest_ever_link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_29911516887&pl_no=29911516887"
     },
     "톰포드 선글라스 TF1167K 28A (골드)": {
-      "checked_at": "2026-12-12T04:00+09:00",
+      "checked_at": "2026-12-12T05:23+09:00",
       "current": {
         "link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_28578838033&pl_no=28578838033",
         "mall": "개별 판매처",
@@ -1565,7 +1565,7 @@
       "lowest_ever_link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_28578838033&pl_no=28578838033"
     },
     "톰포드 선글라스 TF1167K 28K (금테 카키렌즈)": {
-      "checked_at": "2026-12-12T04:00+09:00",
+      "checked_at": "2026-12-12T05:23+09:00",
       "current": {
         "link": "https://price.enuri.com/catalog/131385433",
         "mall": "가격비교 37곳",
@@ -1598,5 +1598,5 @@
   "kakao": {
     "seed_hash": "2c9307793a326d11"
   },
-  "last_price_check": "2026-12-12T03:59+09:00"
+  "last_price_check": "2026-12-12T05:22+09:00"
 }
