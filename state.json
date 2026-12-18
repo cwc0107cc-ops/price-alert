@@ -1,19 +1,6 @@
 {
   "hotdeal": {
     "seen": [
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755441",
-      "뽐뿌 해외|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu4&no=126989",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109763",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109762",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109761",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109760",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109759",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755485",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755484",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755483",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755482",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755481",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755480",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755479",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755478",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=755477",
@@ -1500,12 +1487,25 @@
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110009",
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110008",
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110007",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110006"
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110006",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757529",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757528",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757527",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757526",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757525",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757524",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757523",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757522",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757521",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757520",
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110012",
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110011",
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110010"
     ]
   },
   "items": {
     "톰포드 선글라스 TF1167K 08A": {
-      "checked_at": "2026-12-18T22:23+09:00",
+      "checked_at": "2026-12-18T23:12+09:00",
       "current": {
         "link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_29911516887&pl_no=29911516887",
         "mall": "개별 판매처",
@@ -1541,7 +1541,7 @@
       "lowest_ever_link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_29911516887&pl_no=29911516887"
     },
     "톰포드 선글라스 TF1167K 28A (골드)": {
-      "checked_at": "2026-12-18T22:23+09:00",
+      "checked_at": "2026-12-18T23:12+09:00",
       "current": {
         "link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_28578838033&pl_no=28578838033",
         "mall": "개별 판매처",
@@ -1577,7 +1577,7 @@
       "lowest_ever_link": "https://www.enuri.com/move/Redirect.jsp?type=ex&cmd=move_28578838033&pl_no=28578838033"
     },
     "톰포드 선글라스 TF1167K 28K (금테 카키렌즈)": {
-      "checked_at": "2026-12-18T22:23+09:00",
+      "checked_at": "2026-12-18T23:12+09:00",
       "current": {
         "link": "https://price.enuri.com/catalog/131385433",
         "mall": "가격비교 37곳",
@@ -1616,5 +1616,5 @@
   "kakao": {
     "seed_hash": "2c9307793a326d11"
   },
-  "last_price_check": "2026-12-18T22:22+09:00"
+  "last_price_check": "2026-12-18T23:12+09:00"
 }
