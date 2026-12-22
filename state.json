@@ -1,21 +1,6 @@
 {
   "hotdeal": {
     "seen": [
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109888",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109887",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109886",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109885",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756624",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756623",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756622",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756621",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756620",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756619",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756618",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756617",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756616",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756615",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756614",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756613",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756612",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756611",
@@ -1500,7 +1485,22 @@
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758307",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758306",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758305",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110113"
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110113",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758338",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758337",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758336",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758335",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758334",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758333",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758332",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758331",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758330",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758329",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758328",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758327",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758326",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758325",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758324"
     ]
   },
   "items": {
@@ -1628,5 +1628,5 @@
   "kakao": {
     "seed_hash": "2c9307793a326d11"
   },
-  "last_price_check": "2026-12-22T19:03+09:00"
+  "last_price_check": "2026-12-22T20:26+09:00"
 }
