@@ -1,7 +1,6 @@
 {
   "hotdeal": {
     "seen": [
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109895",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756747",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756746",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=756745",
@@ -1500,7 +1499,8 @@
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110121",
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110120",
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110119",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110118"
+      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/110118",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758388"
     ]
   },
   "items": {
@@ -1628,5 +1628,5 @@
   "kakao": {
     "seed_hash": "2c9307793a326d11"
   },
-  "last_price_check": "2026-12-23T01:12+09:00"
+  "last_price_check": "2026-12-23T02:44+09:00"
 }
