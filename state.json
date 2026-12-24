@@ -1,15 +1,6 @@
 {
   "hotdeal": {
     "seen": [
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757130",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757129",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757128",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757127",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757126",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757125",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757124",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757123",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757122",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757121",
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109943",
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109942",
@@ -1500,7 +1491,16 @@
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758715",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758714",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758713",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758712"
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758712",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758735",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758734",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758733",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758732",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758731",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758730",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758729",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758728",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758727"
     ]
   },
   "items": {
@@ -1628,5 +1628,5 @@
   "kakao": {
     "seed_hash": "2c9307793a326d11"
   },
-  "last_price_check": "2026-12-24T14:29+09:00"
+  "last_price_check": "2026-12-24T16:25+09:00"
 }
