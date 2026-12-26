@@ -1,14 +1,6 @@
 {
   "hotdeal": {
     "seen": [
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757418",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757417",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757416",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757415",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757414",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757434",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757433",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757432",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757431",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757430",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757429",
@@ -1500,7 +1492,15 @@
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=759032",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=759031",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=759030",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=759034"
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=759034",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=759043",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=759042",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=759041",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=759040",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=759039",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=759037",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=759036",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=759035"
     ]
   },
   "items": {
@@ -1628,5 +1628,5 @@
   "kakao": {
     "seed_hash": "2c9307793a326d11"
   },
-  "last_price_check": "2026-12-26T19:57+09:00"
+  "last_price_check": "2026-12-26T20:55+09:00"
 }
