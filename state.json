@@ -1,10 +1,6 @@
 {
   "hotdeal": {
     "seen": [
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109971",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109970",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109969",
-      "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109968",
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109972",
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109975",
       "루리웹|https://bbs.ruliweb.com/market/board/1020/read/109974",
@@ -1500,7 +1496,11 @@
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758953",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758958",
       "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758960",
-      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758959"
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758959",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758964",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758963",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758962",
+      "뽐뿌|https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=758961"
     ]
   },
   "items": {
@@ -1628,5 +1628,5 @@
   "kakao": {
     "seed_hash": "2c9307793a326d11"
   },
-  "last_price_check": "2026-12-26T08:36+09:00"
+  "last_price_check": "2026-12-26T09:58+09:00"
 }
